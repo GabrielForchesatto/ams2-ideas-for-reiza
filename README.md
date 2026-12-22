@@ -33,8 +33,6 @@ Reads the game's shared memory and shows the data on screen, in broadcast graphi
 
 ![Fuel and pedals widgets](img/combustivel-pedais.png)
 
-**Suggestion for the base game:** pending penalty in the standings and on the driver's screen until it is served.
-
 ### Lap analysis
 
 Compares two laps. At the top is the biggest time loss; below it, the track with the losses in orange and the graphs for speed, brake, throttle, steering and gear.

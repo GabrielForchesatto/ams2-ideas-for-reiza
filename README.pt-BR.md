@@ -33,8 +33,6 @@ Lê a memória compartilhada do jogo e mostra os dados na tela, em gráficos de 
 
 ![Widgets de combustível e de pedais](img/combustivel-pedais.png)
 
-**Sugestão para o jogo base:** punição pendente na classificação e na tela do piloto até ser cumprida.
-
 ### Análise de voltas
 
 Compara duas voltas. No topo fica a maior perda de tempo; abaixo, a pista com os trechos perdidos em laranja e os gráficos de velocidade, freio, acelerador, volante e marcha.
