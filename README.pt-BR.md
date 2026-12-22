@@ -18,7 +18,7 @@ Ferramentas para o Automobilista 2 e para o servidor dedicado, com o que cada um
 
 Repositório: [ams2-overlay](https://github.com/GabrielForchesatto/ams2-overlay)
 
-Lê a memória compartilhada do jogo e mostra os dados na tela, em gráficos de transmissão e numa página de análise de voltas. Não altera arquivos do jogo.
+Lê a memória compartilhada do jogo e mostra os dados na tela, em gráficos de transmissão e numa página de análise de voltas.
 
 ### Durante a corrida
 

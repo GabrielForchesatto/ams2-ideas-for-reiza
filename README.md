@@ -18,7 +18,7 @@ Tools for Automobilista 2 and its dedicated server: what each one solves, what i
 
 Repository: [ams2-overlay](https://github.com/GabrielForchesatto/ams2-overlay)
 
-Reads the game's shared memory and shows the data on screen, in broadcast graphics and in a lap analysis page. It does not change any game file.
+Reads the game's shared memory and shows the data on screen, in broadcast graphics and in a lap analysis page.
 
 ### During the race
 
