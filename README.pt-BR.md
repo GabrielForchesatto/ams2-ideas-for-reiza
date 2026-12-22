@@ -133,6 +133,6 @@ Bot que administra uma liga no Discord.
 
 ---
 
-As [sugestões de melhorias](NOTAS-TECNICAS.md) listam as limitações encontradas na memória compartilhada e no servidor dedicado, e ideias para o multiplayer.
+As [sugestões de melhorias](SUGESTOES-DE-MELHORIAS.md) listam as limitações encontradas na memória compartilhada e no servidor dedicado, e ideias para o multiplayer.
 
 Projeto da comunidade, sem ligação com a Reiza Studios. Automobilista 2 e as suas marcas pertencem aos seus donos.

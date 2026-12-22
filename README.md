@@ -133,6 +133,6 @@ A bot that runs a league on Discord.
 
 ---
 
-The [suggested improvements](TECHNICAL-NOTES.md) list the limitations found in the shared memory and in the dedicated server, and ideas for multiplayer.
+The [suggested improvements](SUGGESTED-IMPROVEMENTS.md) list the limitations found in the shared memory and in the dedicated server, and ideas for multiplayer.
 
 Community project, not affiliated with Reiza Studios. Automobilista 2 and its trademarks belong to their owners.
