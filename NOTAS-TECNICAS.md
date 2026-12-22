@@ -21,6 +21,5 @@ Com o jogo na frente, os atalhos do Windows (`RegisterHotKey`, Print Screen) par
 - **`SavePersistentData`** para o servidor enquanto grava: com 4,8 MB, uns 230 ms por vez. Poderia gravar em segundo plano.
 - **Lua restrito**: faltam `os.remove`, `os.rename`, criar pastas e `coroutine`. Uma lista do que é permitido seria útil.
 - **`server.cfg`**: uma opção no lugar errado é ignorada em silêncio. Exemplo: `ballastFile`, `powerScalarFile` e `dragScalarFile` dentro de `sessionAttributes` não têm efeito.
-- **API HTTP**: no servidor testado, responde 401 a pedidos do próprio PC. Causa não confirmada.
 - **CGNAT**: quem não recebe do provedor um endereço IPv4 público não consegue hospedar, e o servidor não funciona com IPv6. Um relay como o da Steam resolveria.
 - **Arquivos alterados**: o organizador não tem como distinguir um piloto muito rápido de um carro alterado. Conferir os arquivos do carro ao entrar ajudaria.

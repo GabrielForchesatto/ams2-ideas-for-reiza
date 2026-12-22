@@ -21,6 +21,5 @@ With the game in front, Windows shortcuts (`RegisterHotKey`, Print Screen) stop 
 - **`SavePersistentData`** stops the server while it writes: with 4.8 MB, about 230 ms each time. It could write in the background.
 - **Restricted Lua**: `os.remove`, `os.rename`, creating folders and `coroutine` are missing. A list of what is allowed would be useful.
 - **`server.cfg`**: an option in the wrong place is ignored in silence. Example: `ballastFile`, `powerScalarFile` and `dragScalarFile` inside `sessionAttributes` have no effect.
-- **HTTP API**: on the server tested, it answers 401 to requests from the same PC. Cause not confirmed.
 - **CGNAT**: people whose provider does not give them a public IPv4 address cannot host, and the server does not support IPv6. A relay such as Steam's would let them.
 - **Changed files**: the organiser has no way to tell a very fast driver from a changed car. A check of the car's files when joining would help.
