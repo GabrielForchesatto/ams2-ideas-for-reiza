@@ -10,8 +10,7 @@ Dados que não são acessíveis por API ou memória compartilhada:
 - diferença para cada carro, já calculada;
 - bordas da pista, ou a posição lateral do carro em relação a elas;
 - dados dos pneus dos outros carros, pelo menos o composto;
-- punições em segundos e avisos de limite de pista (no servidor dedicado, a API informa as saídas de pista);
-- campos que sejam sempre do jogador. Ao assistir a outro carro, os campos "do jogador" seguem a câmera.
+- punições em segundos e avisos de limite de pista (no servidor dedicado, a API informa as saídas de pista).
 
 Com o jogo na frente, os atalhos do Windows (`RegisterHotKey`, Print Screen) param de funcionar, e os overlays precisam consultar o teclado diretamente.
 
