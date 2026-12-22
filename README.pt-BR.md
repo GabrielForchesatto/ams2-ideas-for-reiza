@@ -25,7 +25,7 @@ O texto antes de cada imagem diz o que olhar nela. Todos os pilotos que aparecem
 
 ### 1. Hospedar é um arquivo de texto e um console
 
-**O problema.** Para abrir o servidor, eu editava o `server.cfg` na mão, e deixava uma janela de console aberta o tempo todo. Uma opção no lugar errado é ignorada em silêncio: os meus arquivos de equilíbrio não faziam nada porque estavam um nível abaixo do que deviam.
+**O problema.** Para abrir o servidor, eu editava o `server.cfg` na mão e deixava uma janela de console aberta o tempo todo. Uma opção no lugar errado é ignorada em silêncio: os meus arquivos de equilíbrio não faziam nada porque estavam um nível abaixo do que deviam.
 
 **A solução.** Uma janela só com o que quem hospeda usa de verdade: um botão para ligar e desligar, a senha, quantos pilotos entraram e o que deve ligar junto com o servidor.
 

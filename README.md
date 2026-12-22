@@ -25,7 +25,7 @@ The screens are in Brazilian Portuguese, so the text before each image says what
 
 ### 1. Hosting means a text file and a console
 
-**The problem.** To open the server I edited `server.cfg` by hand, and left a console window open the whole time. An option in the wrong place is ignored in silence: my balance files did nothing because they were one level too deep in the file.
+**The problem.** To open the server I edited `server.cfg` by hand and left a console window open the whole time. An option in the wrong place is ignored in silence: my balance files did nothing because they were one level too deep in the file.
 
 **The solution.** One window with what the host really uses: a button to start and stop, the password, how many drivers are in and what should start together with the server.
 
