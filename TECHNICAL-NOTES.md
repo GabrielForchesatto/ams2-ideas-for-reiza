@@ -4,13 +4,13 @@
 
 ## Shared memory
 
-Data that is not published today:
+Data that cannot be accessed through an API or the shared memory:
 
-- weather forecast;
+- weather forecast (on a dedicated server, the API provides it);
 - gap to each car, already calculated;
 - track edges, or the car's lateral position in relation to them;
 - tyre data of the other cars, at least the compound;
-- penalties in seconds and track limit warnings;
+- penalties in seconds and track limit warnings (on a dedicated server, the API reports when a car leaves the track);
 - fields that always belong to the player. While watching another car, the "player" fields follow the camera.
 
 With the game in front, Windows shortcuts (`RegisterHotKey`, Print Screen) stop working, and overlays have to read the keyboard directly.
