@@ -16,10 +16,19 @@ Com o jogo na frente, os atalhos do Windows (`RegisterHotKey`, Print Screen) par
 
 ## Servidor dedicado
 
+- **Falta um anti-cheat**: o servidor dedicado só confere se a conta tem banimento VAC (opção `secure`). Não há opção para verificar os arquivos do carro, e a física de cada carro roda no PC do piloto. O organizador não tem como distinguir um piloto muito rápido de um carro alterado. Conferir os arquivos do carro ao entrar já ajudaria.
 - **`Impact`** não diz quem bateu em quem.
 - **Punições e banimento com tempo** não existem na API Lua.
 - **`SavePersistentData`** para o servidor enquanto grava: com 4,8 MB, uns 230 ms por vez. Poderia gravar em segundo plano.
 - **Lua restrito**: faltam `os.remove`, `os.rename`, criar pastas e `coroutine`. Uma lista do que é permitido seria útil.
 - **`server.cfg`**: uma opção no lugar errado é ignorada em silêncio. Exemplo: `ballastFile`, `powerScalarFile` e `dragScalarFile` dentro de `sessionAttributes` não têm efeito.
 - **CGNAT**: quem não recebe do provedor um endereço IPv4 público não consegue hospedar, e o servidor não funciona com IPv6. Um relay como o da Steam resolveria.
-- **Arquivos alterados**: o organizador não tem como distinguir um piloto muito rápido de um carro alterado. Conferir os arquivos do carro ao entrar ajudaria.
+
+## Sugestões para o multiplayer
+
+Melhorariam a qualidade de vida de quem joga online, mas dependem do próprio jogo: não há dados nem comandos disponíveis para implementá-las por fora.
+
+- **Banimento e lastro nos lobbies criados pelo jogo**, com as mesmas funções do servidor dedicado.
+- **Punições pelo diretor de prova**: tempo, bandeira, stop & go e drive-through.
+- **Duração livre das sessões**, sem a limitação a múltiplos de 5.
+- **Campeonatos dentro do jogo**: programar, por exemplo, 3 corridas em série, com tabela de pontuação nativa.
