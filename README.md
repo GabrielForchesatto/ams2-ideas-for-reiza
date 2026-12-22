@@ -103,8 +103,6 @@ The **Como falar** column shows what to say for each driver.
 
 ![List of drivers and how to say each name](img/voz.png)
 
-**Status:** already used in a real race.
-
 **Suggestion for the base game:** an organiser menu that works from the wheel, and temporary bans in the Lua API.
 
 ## Network monitor
@@ -134,8 +132,6 @@ A bot that runs a league on Discord.
 - Registration, next race, standings and driver profile through buttons, in one channel.
 - Result sent by the server at the end of the race; the organiser only confirms the round.
 - Hosted on Cloudflare's free plan.
-
-**Status:** online, with no official race yet.
 
 **Suggestion for the base game:** automatic delivery of results by the dedicated server, and leagues inside the game.
 

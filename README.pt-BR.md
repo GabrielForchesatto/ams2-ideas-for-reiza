@@ -103,8 +103,6 @@ A coluna **Como falar** mostra o que dizer para cada piloto.
 
 ![Lista de pilotos e como falar cada nome](img/voz.png)
 
-**Situação:** já usado numa corrida real.
-
 **Sugestão para o jogo base:** menu do organizador acessível pelo volante e banimento temporário na API Lua.
 
 ## Monitor de rede
@@ -134,8 +132,6 @@ Bot que administra uma liga no Discord.
 - Inscrição, próxima corrida, classificação e perfil do piloto por botões, em um canal.
 - Resultado enviado pelo servidor ao fim da corrida; o organizador só confirma a etapa.
 - Hospedagem no plano gratuito da Cloudflare.
-
-**Situação:** no ar, ainda sem uma corrida oficial.
 
 **Sugestão para o jogo base:** envio automático de resultados pelo servidor dedicado e ligas dentro do jogo.
 
