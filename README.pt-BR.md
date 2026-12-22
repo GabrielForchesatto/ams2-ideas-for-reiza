@@ -71,8 +71,6 @@ A tela **Resultados** usa o arquivo gravado pelo próprio servidor. Mostra a cla
 
 ![Histórico de um piloto na tela Resultados](img/piloto.png)
 
-**Situação:** testado por pouco tempo com o servidor real. A tela Resultados foi conferida com 451 corridas.
-
 **Sugestão para o jogo base:** uma janela para o servidor dedicado e uma página de resultados e recordes por servidor.
 
 ## Addon de incidentes
@@ -88,8 +86,6 @@ Pontos de incidente no servidor dedicado, cobrados só de quem causou o contato.
 Na simulação abaixo, o carro 1 bate na traseira do carro 2. A tabela compara a decisão da versão anterior, que usava a força da batida, com a da versão atual.
 
 ![Batida simulada e pontos cobrados em cada versão](img/batida.png)
-
-**Situação:** 918 decisões certas em 920 simulações. Ainda não foi usado numa corrida real.
 
 **Sugestão para o jogo base:** o evento `Impact` informar quem bateu em quem, a velocidade relativa e a posição dos dois carros. Punições como drive-through, stop & go e tempo disponíveis na API Lua.
 

@@ -71,8 +71,6 @@ The **Results** screen uses the file recorded by the server itself. It shows the
 
 ![A driver's history in the Results screen](img/piloto.png)
 
-**Status:** tested for a short time with the real server. The Results screen was checked with 451 races.
-
 **Suggestion for the base game:** a window for the dedicated server, and a page with results and records for each server.
 
 ## Incidents addon
@@ -88,8 +86,6 @@ Incident points on the dedicated server, charged only to whoever caused the cont
 In the simulation below, car 1 hits the back of car 2. The table compares the decision of the previous version ("Addon antigo"), based on the force of the impact, with the current one ("Addon novo").
 
 ![Simulated crash and points charged by each version](img/batida.png)
-
-**Status:** 918 right decisions in 920 simulations. Not used in a real race yet.
 
 **Suggestion for the base game:** the `Impact` event reporting who hit whom, the relative speed and the position of both cars. Penalties such as drive-through, stop & go and time available in the Lua API.
 
