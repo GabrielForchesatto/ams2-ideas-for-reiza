@@ -14,8 +14,6 @@ Data that cannot be accessed through an API or the shared memory:
 
 With the game in front, Windows shortcuts (`RegisterHotKey`, Print Screen) stop working, and overlays have to read the keyboard directly.
 
-During a replay, the shared memory keeps publishing every car. A [recorder](https://github.com/GabrielForchesatto/ams2-overlay/tree/main/tools/gravador-replay) saves that data while the replay plays. Exporting the replay in an open format would remove this step.
-
 ## Dedicated server
 
 - **`Impact`** does not say who hit whom.

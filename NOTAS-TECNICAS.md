@@ -14,8 +14,6 @@ Dados que não são acessíveis por API ou memória compartilhada:
 
 Com o jogo na frente, os atalhos do Windows (`RegisterHotKey`, Print Screen) param de funcionar, e os overlays precisam consultar o teclado diretamente.
 
-Durante um replay, a memória compartilhada continua publicando todos os carros. Um [gravador](https://github.com/GabrielForchesatto/ams2-overlay/tree/main/tools/gravador-replay) salva esses dados enquanto o replay passa. Exportar o replay num formato aberto dispensaria essa etapa.
-
 ## Servidor dedicado
 
 - **`Impact`** não diz quem bateu em quem.
