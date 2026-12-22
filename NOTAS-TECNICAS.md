@@ -1,4 +1,4 @@
-# Notas técnicas
+# Sugestões de melhorias
 
 [Voltar à página principal](README.pt-BR.md)
 

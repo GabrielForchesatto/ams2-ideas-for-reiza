@@ -1,4 +1,4 @@
-# Technical notes
+# Suggested improvements
 
 [Back to the main page](README.md)
 
