@@ -12,7 +12,7 @@ Esta página acompanha uma dessas noites, de abrir o servidor até saber quem ga
 | Durante | [Corro sem saber quem ainda vai ter que parar](#2-corro-sem-saber-quem-ainda-vai-ter-que-parar) | [AMS2 Overlay](https://github.com/GabrielForchesatto/ams2-overlay) |
 | Durante | [Na batida, a vítima também paga](#3-na-batida-a-vítima-também-paga) | [Addon de incidentes](https://github.com/GabrielForchesatto/ams2-incidents-addon) |
 | Durante | [Alguém precisa ser expulso, e eu estou pilotando](#4-alguém-precisa-ser-expulso-e-eu-estou-pilotando) | [Expulsar por voz](https://github.com/GabrielForchesatto/ams2-voice-kick) |
-| Durante | [O lobby cai e ninguém sabe por quê](#5-o-lobby-cai-e-ninguém-sabe-por-quê) | Monitores de [rede](https://github.com/GabrielForchesatto/ams2-network-monitor) e do [servidor](https://github.com/GabrielForchesatto/ams2-server-monitor) |
+| Durante | [Caio da corrida e não sei por quê](#5-caio-da-corrida-e-não-sei-por-quê) | Monitores de [rede](https://github.com/GabrielForchesatto/ams2-network-monitor) e do [servidor](https://github.com/GabrielForchesatto/ams2-server-monitor) |
 | Durante | [Quem assiste à transmissão se perde](#6-quem-assiste-à-transmissão-se-perde) | Gráficos de TV no [overlay](https://github.com/GabrielForchesatto/ams2-overlay) |
 | Depois | [Sei que fui mais lento, mas não onde](#7-sei-que-fui-mais-lento-mas-não-onde) | Análise de voltas no [overlay](https://github.com/GabrielForchesatto/ams2-overlay) |
 | Depois | [Quem ganhou, e quem lidera o campeonato?](#8-quem-ganhou-e-quem-lidera-o-campeonato) | Resultados no [hub](https://github.com/GabrielForchesatto/ams2-hub) e a [liga no Discord](https://github.com/GabrielForchesatto/ams2-discord-league) |
@@ -89,9 +89,9 @@ Na imagem, a lista de pilotos e, na segunda coluna, o que dizer para cada um. "x
 
 **No jogo base:** um menu do organizador que funcione pelo volante, e banimento com tempo na API Lua do servidor.
 
-### 5. O lobby cai e ninguém sabe por quê
+### 5. Caio da corrida e não sei por quê
 
-**O problema.** Os lobbies caíam no meio da corrida, e outras noites tinham travadas. Eu não sabia dizer se era o servidor, o meu PC, a minha internet ou o jogo.
+**O problema.** Eu caía no meio da corrida, e outras noites tinham travadas. Eu não sabia dizer se era o servidor, o meu PC, a minha internet ou o jogo.
 
 **A solução.** Gravar tudo durante a corrida e olhar depois.
 
@@ -101,11 +101,11 @@ A imagem, com dados de exemplo, mostra três quedas numa noite, cada uma com o s
 
 ![Três quedas de conexão, cada uma com o seu suspeito](img/rede.png)
 
-**O que descobri:** com 17 pilotos, o servidor usa só cerca de 9% de um núcleo e 2,7 Mbps. E, quando o Steam perde o login por alguns segundos, o jogo encerra a sessão online mesmo com a internet funcionando.
+**O que descobri:** com 17 pilotos, o servidor usa só cerca de 9% de um núcleo e 2,7 Mbps. E, quando o Steam perde o login por alguns segundos, o jogo tira esse piloto da sessão, mesmo com a internet funcionando.
 
 **Os projetos:** [monitor de rede](https://github.com/GabrielForchesatto/ams2-network-monitor) e [monitor do servidor](https://github.com/GabrielForchesatto/ams2-server-monitor), os dois já usados em corridas.
 
-**No jogo base:** esperar de 30 a 60 segundos o Steam voltar antes de encerrar a sessão, e deixar o piloto retornar à mesma posição.
+**No jogo base:** esperar de 30 a 60 segundos o Steam voltar antes de tirar o piloto da sessão, e deixar que ele retorne à mesma posição.
 
 ### 6. Quem assiste à transmissão se perde
 
@@ -166,7 +166,7 @@ Na imagem, a classificação depois de seis corridas inventadas: pontos, corrida
 Em quase todas, a informação já existe dentro do jogo, e eu precisei adivinhar, medir ou reconstruir pelo lado de fora. Por isso, se eu pudesse pedir só cinco coisas, seriam estas:
 
 1. **Dizer quem causou o contato**, no evento `Impact` do servidor. É o que falta para pontos de incidente justos ([história 3](#3-na-batida-a-vítima-também-paga)).
-2. **Aguentar uma queda curta do Steam** sem acabar com a corrida de todo mundo ([história 5](#5-o-lobby-cai-e-ninguém-sabe-por-quê)).
+2. **Aguentar uma queda curta do Steam** sem tirar o piloto da corrida ([história 5](#5-caio-da-corrida-e-não-sei-por-quê)).
 3. **Punições pela API Lua do servidor**: drive-through, stop & go, tempo e bandeira preta. Hoje um addon só consegue escrever no chat ou expulsar ([histórias 3](#3-na-batida-a-vítima-também-paga) e [4](#4-alguém-precisa-ser-expulso-e-eu-estou-pilotando)).
 4. **A punição pendente sempre na tela**, para o piloto e na classificação ([história 2](#2-corro-sem-saber-quem-ainda-vai-ter-que-parar)).
 5. **Uma janela para o servidor dedicado** ([história 1](#1-hospedar-é-um-arquivo-de-texto-e-um-console)).

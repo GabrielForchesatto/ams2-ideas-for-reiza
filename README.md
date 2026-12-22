@@ -12,7 +12,7 @@ This page follows one of those nights, from opening the server to checking who w
 | During | [I race without knowing who still has to stop](#2-i-race-without-knowing-who-still-has-to-stop) | [AMS2 Overlay](https://github.com/GabrielForchesatto/ams2-overlay) |
 | During | [In a crash, the victim pays too](#3-in-a-crash-the-victim-pays-too) | [Incidents addon](https://github.com/GabrielForchesatto/ams2-incidents-addon) |
 | During | [Someone has to be kicked, and I am driving](#4-someone-has-to-be-kicked-and-i-am-driving) | [Voice kick](https://github.com/GabrielForchesatto/ams2-voice-kick) |
-| During | [The lobby closes and nobody knows why](#5-the-lobby-closes-and-nobody-knows-why) | [Network](https://github.com/GabrielForchesatto/ams2-network-monitor) and [server](https://github.com/GabrielForchesatto/ams2-server-monitor) monitors |
+| During | [I drop out of the race and do not know why](#5-i-drop-out-of-the-race-and-do-not-know-why) | [Network](https://github.com/GabrielForchesatto/ams2-network-monitor) and [server](https://github.com/GabrielForchesatto/ams2-server-monitor) monitors |
 | During | [Whoever watches the broadcast gets lost](#6-whoever-watches-the-broadcast-gets-lost) | Broadcast graphics in the [overlay](https://github.com/GabrielForchesatto/ams2-overlay) |
 | After | [I know I was slower, but not where](#7-i-know-i-was-slower-but-not-where) | Lap analysis in the [overlay](https://github.com/GabrielForchesatto/ams2-overlay) |
 | After | [Who won, and who leads the championship?](#8-who-won-and-who-leads-the-championship) | Results in the [hub](https://github.com/GabrielForchesatto/ams2-hub) and the [Discord league](https://github.com/GabrielForchesatto/ams2-discord-league) |
@@ -89,9 +89,9 @@ In the image, the list of drivers and, in the second column, what to say for eac
 
 **In the base game:** an organiser menu that works from the wheel, and bans with a duration in the server's Lua API.
 
-### 5. The lobby closes and nobody knows why
+### 5. I drop out of the race and do not know why
 
-**The problem.** Lobbies closed in the middle of the race, and other nights had stutters. I could not tell whether it was the server, my PC, my internet or the game.
+**The problem.** I was dropped in the middle of races, and other nights had stutters. I could not tell whether it was the server, my PC, my internet or the game.
 
 **The solution.** Record everything during the race and look at it afterwards.
 
@@ -101,11 +101,11 @@ The image, with example data, shows three drops in one night, each with its susp
 
 ![Three connection drops, each with its suspect](img/rede.png)
 
-**What I found out:** with 17 drivers, the server uses only about 9% of one core and 2.7 Mbps. And when Steam loses its login for a few seconds, the game ends the online session even with the internet working.
+**What I found out:** with 17 drivers, the server uses only about 9% of one core and 2.7 Mbps. And when Steam loses its login for a few seconds, the game removes that driver from the session, even with the internet working.
 
 **The projects:** [network monitor](https://github.com/GabrielForchesatto/ams2-network-monitor) and [server monitor](https://github.com/GabrielForchesatto/ams2-server-monitor), both already used in races.
 
-**In the base game:** wait 30 to 60 seconds for Steam to come back before ending the session, and let the driver return to the same position.
+**In the base game:** wait 30 to 60 seconds for Steam to come back before removing the driver, and let them return to the same position.
 
 ### 6. Whoever watches the broadcast gets lost
 
@@ -166,7 +166,7 @@ In the image, the standings after six invented races: points, races, wins, podiu
 In almost all of them, the information already exists inside the game, and I had to guess it, measure it or rebuild it from the outside. So, if I could ask for only five things, they would be these:
 
 1. **Say who caused the contact**, in the server's `Impact` event. It is what is missing for fair incident points ([story 3](#3-in-a-crash-the-victim-pays-too)).
-2. **Survive a short Steam drop** instead of ending everyone's race ([story 5](#5-the-lobby-closes-and-nobody-knows-why)).
+2. **Survive a short Steam drop** instead of removing the driver from the race ([story 5](#5-i-drop-out-of-the-race-and-do-not-know-why)).
 3. **Penalties through the server's Lua API**: drive-through, stop & go, time and black flag. Today an addon can only write in the chat or kick ([stories 3](#3-in-a-crash-the-victim-pays-too) and [4](#4-someone-has-to-be-kicked-and-i-am-driving)).
 4. **A pending penalty always on screen**, for the driver and in the standings ([story 2](#2-i-race-without-knowing-who-still-has-to-stop)).
 5. **A window for the dedicated server** ([story 1](#1-hosting-means-a-text-file-and-a-console)).
