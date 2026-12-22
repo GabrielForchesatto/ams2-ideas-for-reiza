@@ -43,8 +43,6 @@ For each corner, the table shows the time lost, the minimum speed, the braking p
 
 ![Comparison table by corner](img/curvas.png)
 
-**Suggestion for the base game:** lap comparison at the end of the session.
-
 ### Broadcast
 
 Graphics for viewers, on screen or in OBS: standings, tower, map, driver on camera with live sectors, battle for position, penalties and events. In qualifying, an alert points out a driver who starts the last sector ahead of their own best lap.

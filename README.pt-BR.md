@@ -43,8 +43,6 @@ A tabela mostra, para cada curva, o tempo perdido, a velocidade mínima, o ponto
 
 ![Tabela de comparação por curva](img/curvas.png)
 
-**Sugestão para o jogo base:** comparação de voltas no fim da sessão.
-
 ### Transmissão
 
 Gráficos para quem assiste, na tela ou no OBS: classificação, torre, mapa, piloto na câmera com setores ao vivo, batalha por posição, punições e eventos. Na classificação, um aviso indica o piloto que começa o último setor à frente da própria melhor volta.
