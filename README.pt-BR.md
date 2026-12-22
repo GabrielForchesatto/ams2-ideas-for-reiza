@@ -2,144 +2,149 @@
 
 [English](README.md)
 
-Estou em sexto, faltam oito voltas e o carro da frente parece mais lento que o meu. Passo agora ou espero? Depende de ele ter ou não um drive-through para cumprir, de quanto combustível me sobra, e de eu estar mesmo mais rápido ou só no vácuo dele.
+Ferramentas para o Automobilista 2 e para o servidor dedicado, com o que cada uma resolve, o que faz e uma sugestão para o jogo base. O código é aberto, sob a licença MIT, e as imagens usam dados de exemplo.
 
-Foi por causa de perguntas assim que comecei a fazer ferramentas para o Automobilista 2. Primeiro para mim, depois para o grupo com quem corro, para o servidor que hospedo e para quem assiste às nossas corridas.
+| Projeto | O que resolve |
+|---|---|
+| [AMS2 Overlay](#ams2-overlay) | Informação durante a corrida, na transmissão e na análise de voltas |
+| [AMS2 Hub](#ams2-hub) | Operação do servidor dedicado e resultados do campeonato |
+| [Addon de incidentes](#addon-de-incidentes) | Identificação de quem causou cada batida |
+| [Expulsar por voz](#expulsar-por-voz) | Expulsão de um piloto sem soltar o volante |
+| [Monitor de rede](#monitor-de-rede) | Localização da falha quando a conexão cai |
+| [Monitor do servidor](#monitor-do-servidor) | Uso de processador, memória e internet do servidor |
+| [Liga no Discord](#liga-no-discord) | Inscrição, calendário, classificação e resultados de uma liga |
 
-Sou Gabriel Forchesatto. Aqui eu conto de onde saiu cada uma, o que deu errado no caminho e o que eu gostaria de encontrar pronto dentro do jogo. O código está todo aberto, e os pilotos que aparecem nas imagens são inventados.
+## AMS2 Overlay
 
-## Passo agora ou espero?
+Repositório: [ams2-overlay](https://github.com/GabrielForchesatto/ams2-overlay)
 
-A classificação do overlay mostra a última volta e a melhor volta de cada piloto. Com duas ou três voltas já dá para ver quem está chegando, mesmo que ainda esteja dez segundos atrás.
+Lê a memória compartilhada do jogo e mostra os dados na tela, em gráficos de transmissão e numa página de análise de voltas. Não altera arquivos do jogo.
 
-A etiqueta laranja ao lado do nome é uma punição que o piloto ainda não cumpriu. Na imagem, o segundo colocado tem um drive-through (`DT`) e o quarto, um stop & go (`SG`). Quem está em sexto não precisa arriscar nada contra esses dois: eles vão parar sozinhos. O sexto, na linha azul, também tem um `DT`, e é bom que não esqueça.
+### Durante a corrida
 
-![Classificação com última volta, melhor volta e punições pendentes; ao lado, o relativo e o delta](img/pilotagem.png)
+- **Classificação:** diferença, última volta, melhor volta e punição pendente de cada piloto (`DT` é drive-through, `SG` é stop & go).
+- **Relativo:** carros à frente e atrás na pista, com a diferença em segundos.
+- **Delta:** diferença para a melhor volta, previsão da volta e volta ideal.
 
-O widget de combustível já arrisca uma estimativa na primeira volta, marcada com ≈. Depois troca pelo consumo medido, guarda meia volta de margem e diz quantos litros sobram ou faltam até a bandeirada. Se vai faltar, prefiro saber na volta 5 do que na penúltima.
+![Classificação com punições pendentes, relativo e delta](img/pilotagem.png)
 
-E tem os pedais. O gráfico desenha os últimos segundos de freio e acelerador, e a linha do freio passa de vermelha para amarela enquanto o ABS trabalha. Se o amarelo aparece só na pancada inicial, tudo bem. Se continua até o meio da curva, estou pedindo mais do que o pneu aguenta, e dá para corrigir na volta seguinte.
+- **Combustível:** consumo por volta, voltas restantes e litros que sobram ou faltam até o fim.
+- **Pedais:** histórico de freio e acelerador. A linha do freio fica amarela enquanto o ABS atua.
 
-![Combustível: 16,9 voltas no tanque e 10,9 litros de sobra no fim. Pedais: o acelerador sai e o freio entra](img/combustivel-pedais.png)
+![Widgets de combustível e de pedais](img/combustivel-pedais.png)
 
-Quase tudo isso sai da memória compartilhada que o jogo já publica. A diferença para cada carro não vem pronta, então eu marco a hora em que cada um passa por pontos a cada dez metros da pista e comparo. A primeira versão gastava 27% de um núcleo do processador, muito para algo que roda junto com o jogo. Passei a redesenhar só o que mudou e caiu para uns 10%.
+**Sugestão para o jogo base:** punição pendente na classificação e na tela do piloto até ser cumprida.
 
-> **Projeto:** [AMS2 Overlay](https://github.com/GabrielForchesatto/ams2-overlay), em uso desde novembro.  
-> **No jogo:** a punição pendente de cada piloto na classificação, e a minha na tela até eu cumprir.
+### Análise de voltas
 
-## A volta boa que eu não sabia repetir
+Compara duas voltas. No topo fica a maior perda de tempo; abaixo, a pista com os trechos perdidos em laranja e os gráficos de velocidade, freio, acelerador, volante e marcha.
 
-O tempo cai meio segundo e você não sabe dizer o que fez de diferente. Na volta seguinte, o meio segundo está lá de novo. Enquanto for assim, baixar tempo depende de sorte.
+![Comparação de duas voltas em Interlagos](img/analise.png)
 
-Eu queria olhar uma curva de cada vez: onde começar a frear, com quanta força, quanta velocidade dá para levar até o meio dela. Os gráficos de telemetria têm essas respostas, mas é preciso saber ler. Então a página de análise começa com uma frase. Nesta volta em Interlagos, ela diz que a maior perda foi na curva 7: a freada veio 7 metros antes e o carro passou 1 km/h mais devagar, 0,21 s só ali. O laranja na pista marca os trechos em que a volta azul perdeu para a branca, que é a melhor.
+A tabela mostra, para cada curva, o tempo perdido, a velocidade mínima, o ponto de freada de cada volta e a variação entre as freadas.
 
-![Duas voltas em Interlagos: a frase com a maior perda, a pista com os trechos em laranja e os gráficos](img/analise.png)
+![Tabela de comparação por curva](img/curvas.png)
 
-Mais embaixo vem a tabela, uma linha por curva. A última coluna mostra quantos metros separam a freada mais cedo da mais tarde. Na curva 5 são 16 metros. Quem varia tanto assim ainda está chutando o ponto de freada, e é por ali que vale começar.
+**Sugestão para o jogo base:** comparação de voltas no fim da sessão.
 
-![Tabela curva a curva, com o tempo perdido, a velocidade mínima e onde cada volta começou a frear](img/curvas.png)
+### Transmissão
 
-O overlay grava cada volta completa: posição, velocidade, pedais, volante e marcha, em uns 32 KB. Quem encontra as curvas é o próprio programa, pela queda de velocidade no meio de uma mudança de direção. Por isso, curva feita de pé embaixo não aparece na lista.
+Gráficos para quem assiste, na tela ou no OBS: classificação, torre, mapa, piloto na câmera com setores ao vivo, batalha por posição, punições e eventos. Na classificação, um aviso indica o piloto que começa o último setor à frente da própria melhor volta.
 
-> **Projeto:** faz parte do [AMS2 Overlay](https://github.com/GabrielForchesatto/ams2-overlay). As voltas das imagens são simuladas.  
-> **No jogo:** comparar duas voltas ao fim da sessão. Os dados já estão lá.
+![Piloto na câmera, aviso de volta melhor, batalha, punições e eventos](img/transmissao.png)
 
-## Para onde eu aponto a câmera?
+**Sugestão para o jogo base:** gráficos de transmissão no modo espectador.
 
-Uma corrida disputada, vista de fora e sem nenhuma informação, parece uma fila de carros. Eu queria que os campeonatos do grupo tivessem cara de transmissão, para quem não está correndo também querer ficar até o fim.
+## AMS2 Hub
 
-Torre, nome do piloto na câmera e batalha pela posição resolvem para quem assiste. Quem escolhe a câmera tem outro problema: saber para onde olhar antes da hora. Para isso há um aviso quando alguém começa o último setor mais rápido do que na própria melhor volta. Na imagem, Okafor está em sétimo, 0,215 s abaixo do tempo dele, e pode pular para quarto. Sem o aviso, eu só descobriria quando a volta já tivesse acabado.
+Repositório: [ams2-hub](https://github.com/GabrielForchesatto/ams2-hub)
 
-![Gráficos da transmissão: piloto na câmera, aviso de volta melhor, batalha, punições e eventos](img/transmissao.png)
+Reúne em uma janela a operação do servidor dedicado, hoje feita por um arquivo de texto e um console.
 
-Os gráficos aparecem por cima do jogo ou no OBS, com os mesmos dados do overlay.
+- Liga e desliga o servidor e define a senha de entrada.
+- Liga junto os programas selecionados: expulsar por voz e monitores.
+- Reúne as telas de resultados, voz, incidentes e monitores.
 
-> **Projeto:** faz parte do [AMS2 Overlay](https://github.com/GabrielForchesatto/ams2-overlay).  
-> **No jogo:** esses gráficos no modo espectador, com o aviso de quem vale a pena mostrar.
+![Tela do servidor no Hub](img/servidor.png)
 
-## Aqui tem regra
+A tela **Resultados** usa o arquivo gravado pelo próprio servidor. Mostra a classificação do campeonato, cada corrida, os recordes por pista e o histórico de cada piloto, com vitórias, pódios, poles e pontos. Pode ficar só no PC, ser aberta na rede local ou virar um site.
 
-Quem já entrou num lobby aberto conhece a primeira curva. Eu queria que no meu servidor o piloto percebesse logo que ali existe regra: bateu, soma ponto; somou demais, sai.
+![Histórico de um piloto na tela Resultados](img/piloto.png)
 
-Liguei a primeira versão em maio. Em três meses ela anotou 21.151 incidentes, e nesse arquivo apareceu o defeito: em cerca de 1.235 batidas, os dois pilotos tinham sido punidos. O servidor avisa que dois carros se tocaram e com que força, só que a força é quase igual dos dois lados. Quem levava a batida pagava junto.
+**Situação:** testado por pouco tempo com o servidor real. A tela Resultados foi conferida com 451 corridas.
 
-A versão nova ignora a força na hora de achar o culpado e olha os segundos anteriores. Quem vinha mais rápido por trás? Quem mudou de linha? Quem freou 80 metros antes do normal, com a pista livre? Para responder à última, o addon aprende onde cada modelo de carro costuma frear em cada pista. Quando não dá para saber, ninguém paga.
+**Sugestão para o jogo base:** uma janela para o servidor dedicado e uma página de resultados e recordes por servidor.
 
-Na simulação da imagem, o carro 1 está para acertar a traseira do carro 2. O addon antigo deu dois pontos ao carro 2, que não fez nada. O novo deu ao carro 1.
+## Addon de incidentes
 
-![Batida simulada e a tabela com quem pagou em cada versão do addon](img/batida.png)
+Repositório: [ams2-incidents-addon](https://github.com/GabrielForchesatto/ams2-incidents-addon)
 
-Bati carros de 23 jeitos diferentes nesse simulador, 40 vezes cada um. A versão antiga acertava uma em cada quatro; a nova errou duas em 920. Falta o teste que importa, uma corrida com gente de verdade.
+Pontos de incidente no servidor dedicado, cobrados só de quem causou o contato. O servidor informa que dois carros se tocaram, mas não quem causou; o addon decide pela trajetória dos carros nos segundos anteriores.
 
-> **Projeto:** [Addon de incidentes](https://github.com/GabrielForchesatto/ams2-incidents-addon).  
-> **No jogo:** a física sabe quem bateu em quem. Se o servidor contasse isso ao addon, ninguém precisaria deduzir pela trajetória.
+- Reconhece batida por trás, mergulho, fechada, volta à pista em cima de outro carro e freada sem motivo.
+- Sem um culpado claro, ninguém recebe pontos.
+- Três modos: só anotar, avisar no chat, ou avisar e expulsar.
 
-## Sem tirar a mão do volante
+Na simulação abaixo, o carro 1 bate na traseira do carro 2. A tabela compara a decisão da versão anterior, que usava a força da batida, com a da versão atual.
 
-Regra precisa de alguém para aplicar, e no meu servidor esse alguém está correndo também. Abrir o menu do lobby e procurar um nome no meio de uma curva é um bom jeito de virar o próximo incidente.
+![Batida simulada e pontos cobrados em cada versão](img/batida.png)
 
-Então eu falo: a frase combinada e o nome do piloto. O reconhecimento roda no PC, sem internet, e só conhece os nomes de quem está no lobby, para uma conversa qualquer não expulsar ninguém.
+**Situação:** 918 decisões certas em 920 simulações. Ainda não foi usado numa corrida real.
 
-Um nome como "Carla Nogueira" funciona de primeira. "xX_Br4b0_Xx" não tem como pronunciar. Num dos nossos lobbies, 6 dos 15 nicks não eram reconhecidos, e foi por isso que surgiram os apelidos ("bravo" resolve o caso acima) e o treino com a própria voz.
+**Sugestão para o jogo base:** o evento `Impact` informar quem bateu em quem, a velocidade relativa e a posição dos dois carros. Punições como drive-through, stop & go e tempo disponíveis na API Lua.
 
-![Lista de pilotos do lobby e o que dizer para cada um](img/voz.png)
+## Expulsar por voz
 
-> **Projeto:** [Expulsar por voz](https://github.com/GabrielForchesatto/ams2-voice-kick), só para servidor dedicado. A primeira expulsão valendo foi em 20 de dezembro.  
-> **No jogo:** um menu do organizador que funcione pelo volante, e banimento por alguns minutos em vez de só expulsar.
+Repositório: [ams2-voice-kick](https://github.com/GabrielForchesatto/ams2-voice-kick)
 
-## 21h16, fora da corrida
+Expulsa um piloto do servidor dedicado por comando de voz.
 
-Em 14 de dezembro eu estava num lobby com 20 pilotos, todos com ping normal. Às 21h16 o jogo me tirou da sessão.
+- Frase configurável, seguida do nome do piloto.
+- Reconhecimento no próprio PC, sem internet, limitado aos nomes que estão no lobby.
+- Apelidos e gravação da própria voz para nicks difíceis de reconhecer.
 
-Os registros mostraram que a minha Steam tinha perdido o servidor de login naquele mesmo segundo, e que o Discord caiu junto. A Steam voltou cinco segundos depois. Eu, não: para o jogo, quem perde a Steam por um instante saiu da corrida.
+A coluna **Como falar** mostra o que dizer para cada piloto.
 
-Para não ter que garimpar registros a cada queda, fiz um gravador que pergunta ao modem, ao provedor e à internet, uma vez por segundo, se ainda estão respondendo. Quando a Steam ou o Discord caem, ele mostra qual dos três tinha parado de responder. A imagem usa dados de exemplo, com três quedas e três suspeitos diferentes.
+![Lista de pilotos e como falar cada nome](img/voz.png)
 
-![Três quedas de conexão, cada uma com o que respondeu e o suspeito](img/rede.png)
+**Situação:** já usado numa corrida real.
 
-Outro gravador cuida do servidor, porque também havia noites com travadas. Com 17 pilotos, ele usou 9% de um núcleo do processador e 2,7 Mbps de envio. Estava folgado: a causa das travadas era outra, e essa eu ainda não achei.
+**Sugestão para o jogo base:** menu do organizador acessível pelo volante e banimento temporário na API Lua.
 
-> **Projetos:** [monitor de rede](https://github.com/GabrielForchesatto/ams2-network-monitor) e [monitor do servidor](https://github.com/GabrielForchesatto/ams2-server-monitor).  
-> **No jogo:** esperar meio minuto a Steam voltar antes de tirar o piloto da corrida.
+## Monitor de rede
 
-## Quatro programas para abrir antes da largada
+Repositório: [ams2-network-monitor](https://github.com/GabrielForchesatto/ams2-network-monitor)
 
-A essa altura, a noite de corrida começava comigo abrindo o console do servidor, o programa de voz, o gravador do servidor e o da rede. Numa dessas, o da rede ficou seis dias parado sem eu perceber.
+Quando a Steam perde o servidor de login por alguns segundos, o jogo tira o piloto da sessão, mesmo com a internet funcionando. O monitor testa o modem, o provedor e a internet uma vez por segundo e mostra qual trecho falhou em cada queda.
 
-O Hub juntou tudo numa janela. Um botão liga o servidor, e o que estiver marcado liga junto. Por dentro, cada tela continua sendo um programa separado, para eu poder trocar uma delas sem derrubar a corrida de ninguém.
+![Três quedas de exemplo, com o trecho provável da falha](img/rede.png)
 
-![Hub com o servidor ligado, a senha e o que liga junto](img/servidor.png)
+**Sugestão para o jogo base:** aguardar de 30 a 60 segundos a reconexão da Steam antes de tirar o piloto da sessão.
 
-> **Projeto:** [AMS2 Hub](https://github.com/GabrielForchesatto/ams2-hub). Já está instalado aqui; falta passar por uma noite inteira.  
-> **No jogo:** uma janela assim para o servidor dedicado, que hoje é um arquivo de texto e um console.
+## Monitor do servidor
 
-## O que sobra depois da bandeirada
+Repositório: [ams2-server-monitor](https://github.com/GabrielForchesatto/ams2-server-monitor)
 
-Entre novembro de 2025 e agosto de 2026, passaram pelo servidor 451 corridas e mais de 1.300 pilotos. De tudo isso, sobrava um arquivo que só um programa consegue ler.
+Grava processador, memória, envio de internet e ping do servidor dedicado uma vez por segundo e compara duas corridas. Numa medição com 17 pilotos, o servidor usou cerca de 9% de um núcleo do processador e 2,7 Mbps de envio.
 
-Quem corre gosta de ter o que mostrar: a pole que saiu na última tentativa, a volta mais rápida em Interlagos, a quinta vitória. Agora esse arquivo vira a página de cada piloto, com corridas, vitórias, pódios, poles e pontos, além dos recordes de cada pista. Dá para deixar só no PC, abrir no celular de casa ou gerar um site para o grupo.
+**Sugestão para o jogo base:** esses números na tela e na API do servidor.
 
-![Página de uma piloto inventada: totais e a lista de corridas](img/piloto.png)
+## Liga no Discord
 
-Para o campeonato, um bot leva os mesmos resultados ao Discord. O piloto se inscreve, vê a próxima corrida e acompanha a classificação ali, e o organizador para de somar pontos em planilha.
+Repositório: [ams2-discord-league](https://github.com/GabrielForchesatto/ams2-discord-league)
 
-> **Projetos:** a tela Resultados do [AMS2 Hub](https://github.com/GabrielForchesatto/ams2-hub) e a [liga no Discord](https://github.com/GabrielForchesatto/ams2-discord-league), que ainda espera a primeira corrida.  
-> **No jogo:** um perfil do piloto em cada servidor, com histórico e recordes.
+Bot que administra uma liga no Discord.
 
-## O que eu pediria primeiro
+- Inscrição, próxima corrida, classificação e perfil do piloto por botões, em um canal.
+- Resultado enviado pelo servidor ao fim da corrida; o organizador só confirma a etapa.
+- Hospedagem no plano gratuito da Cloudflare.
 
-Quase sempre a informação que eu precisava já estava dentro do jogo, e o trabalho foi adivinhar, medir ou reconstruir por fora. Se desse para mudar cinco coisas, eu começaria por estas:
+**Situação:** no ar, ainda sem uma corrida oficial.
 
-1. O servidor dizer **quem causou o contato**, com a velocidade e a posição dos dois.
-2. **Aguentar uma queda curta da Steam** sem tirar o piloto da corrida.
-3. **Punições pelo servidor**: drive-through, stop & go, tempo. Hoje um addon só consegue escrever no chat ou expulsar.
-4. A **punição pendente na tela** até ser cumprida.
-5. Uma **janela para o servidor dedicado**.
+**Sugestão para o jogo base:** envio automático de resultados pelo servidor dedicado e ligas dentro do jogo.
 
-## Se você é da Reiza
+---
 
-Eu gostaria de ajudar com qualquer uma delas. Posso mostrar como cada projeto funciona por dentro, inclusive o que não deu certo, montar um protótipo para vocês experimentarem ou testar versões novas do servidor com um grupo que corre de verdade, com números na mão.
-
-É só abrir uma [issue](https://github.com/GabrielForchesatto/ams2-ideas-for-reiza/issues), em português ou inglês. O código é MIT, e vocês podem usar o que quiserem sem pedir. Para quem cuida da memória compartilhada ou do servidor dedicado, os detalhes estão nas [notas técnicas](NOTAS-TECNICAS.md).
+As [notas técnicas](NOTAS-TECNICAS.md) listam as limitações encontradas na memória compartilhada e no servidor dedicado.
 
 Projeto da comunidade, sem ligação com a Reiza Studios. Automobilista 2 e as suas marcas pertencem aos seus donos.
