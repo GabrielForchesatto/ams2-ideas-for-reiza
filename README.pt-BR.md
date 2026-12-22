@@ -133,6 +133,6 @@ Bot que administra uma liga no Discord.
 
 ---
 
-As [notas técnicas](NOTAS-TECNICAS.md) listam as limitações encontradas na memória compartilhada e no servidor dedicado.
+As [notas técnicas](NOTAS-TECNICAS.md) listam as limitações encontradas na memória compartilhada e no servidor dedicado, e sugestões para o multiplayer.
 
 Projeto da comunidade, sem ligação com a Reiza Studios. Automobilista 2 e as suas marcas pertencem aos seus donos.
