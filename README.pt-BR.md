@@ -4,6 +4,8 @@
 
 Ferramentas para o Automobilista 2 e para o servidor dedicado, com o que cada uma resolve, o que faz e uma sugestão para o jogo base. O código é aberto, sob a licença MIT, e as imagens usam dados de exemplo.
 
+O servidor dedicado é um aplicativo separado do jogo, instalado pela Steam em **Biblioteca › Ferramentas › Automobilista 2 - Dedicated Server**. O overlay e o monitor de rede não precisam dele.
+
 | Projeto | O que resolve |
 |---|---|
 | [AMS2 Overlay](#ams2-overlay) | Informação durante a corrida, na transmissão e na análise de voltas |
