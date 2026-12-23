@@ -4,6 +4,8 @@
 
 Tools for Automobilista 2 and its dedicated server: what each one solves, what it does, and a suggestion for the base game. The code is open under the MIT licence. The images use example data, and the interfaces are in Brazilian Portuguese.
 
+The dedicated server is a separate application from the game, installed through Steam in **Library › Tools › Automobilista 2 - Dedicated Server**. The overlay and the network monitor do not need it.
+
 | Project | What it solves |
 |---|---|
 | [AMS2 Overlay](#ams2-overlay) | Information during the race, on the broadcast and in lap analysis |
