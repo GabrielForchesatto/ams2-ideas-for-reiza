@@ -47,7 +47,7 @@ A tabela mostra, para cada curva, o tempo perdido, a velocidade mínima, o ponto
 
 ### Transmissão
 
-Gráficos para quem assiste, na tela ou no OBS: classificação, torre, mapa, piloto na câmera com setores ao vivo, batalha por posição, punições e eventos. Na classificação, um aviso indica o piloto que começa o último setor à frente da própria melhor volta.
+Gráficos para quem assiste, na tela ou no OBS: classificação, torre, piloto na câmera com setores ao vivo, batalha por posição, punições e eventos. Na classificação, um aviso indica o piloto que começa o último setor à frente da própria melhor volta.
 
 ![Piloto na câmera, aviso de volta melhor, batalha, punições e eventos](img/transmissao.png)
 

@@ -47,7 +47,7 @@ For each corner, the table shows the time lost, the minimum speed, the braking p
 
 ### Broadcast
 
-Graphics for viewers, on screen or in OBS: standings, tower, map, driver on camera with live sectors, battle for position, penalties and events. In qualifying, an alert points out a driver who starts the last sector ahead of their own best lap.
+Graphics for viewers, on screen or in OBS: standings, tower, driver on camera with live sectors, battle for position, penalties and events. In qualifying, an alert points out a driver who starts the last sector ahead of their own best lap.
 
 ![Driver on camera, improving lap alert, battle, penalties and events](img/transmissao.png)
 
