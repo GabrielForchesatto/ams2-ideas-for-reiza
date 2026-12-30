@@ -8,7 +8,7 @@ The dedicated server is a separate application from the game, installed through 
 
 | Project | What it solves |
 |---|---|
-| [AMS2 Overlay](#ams2-overlay) | Information during the race, on the broadcast and in lap analysis |
+| [AMS2 Overlay](#ams2-overlay) | Information during the race and lap analysis after it |
 | [AMS2 Hub](#ams2-hub) | Running the dedicated server and the championship results |
 | [Incidents addon](#incidents-addon) | Identifying who caused each crash |
 | [Voice kick](#voice-kick) | Kicking a driver without letting go of the wheel |
@@ -20,7 +20,7 @@ The dedicated server is a separate application from the game, installed through 
 
 Repository: [ams2-overlay](https://github.com/GabrielForchesatto/ams2-overlay)
 
-Reads the game's shared memory and shows the data on screen, in broadcast graphics and in a lap analysis page.
+Reads the game's shared memory and shows the data on screen and in a lap analysis page.
 
 ### During the race
 
@@ -44,14 +44,6 @@ Compares two laps. At the top is the biggest time loss; below it, the track with
 For each corner, the table shows the time lost, the minimum speed, the braking point of each lap and how much the braking point varies.
 
 ![Comparison table by corner](img/curvas.png)
-
-### Broadcast
-
-Graphics for viewers, on screen or in OBS: standings, tower, driver on camera with live sectors, battle for position, penalties and events. In qualifying, an alert points out a driver who starts the last sector ahead of their own best lap.
-
-![Driver on camera, improving lap alert, battle, penalties and events](img/transmissao.png)
-
-**Suggestion for the base game:** broadcast graphics in the spectator view.
 
 ## AMS2 Hub
 

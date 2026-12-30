@@ -8,7 +8,7 @@ O servidor dedicado é um aplicativo separado do jogo, instalado pela Steam em *
 
 | Projeto | O que resolve |
 |---|---|
-| [AMS2 Overlay](#ams2-overlay) | Informação durante a corrida, na transmissão e na análise de voltas |
+| [AMS2 Overlay](#ams2-overlay) | Informação durante a corrida e análise das voltas depois dela |
 | [AMS2 Hub](#ams2-hub) | Operação do servidor dedicado e resultados do campeonato |
 | [Addon de incidentes](#addon-de-incidentes) | Identificação de quem causou cada batida |
 | [Expulsar por voz](#expulsar-por-voz) | Expulsão de um piloto sem soltar o volante |
@@ -20,7 +20,7 @@ O servidor dedicado é um aplicativo separado do jogo, instalado pela Steam em *
 
 Repositório: [ams2-overlay](https://github.com/GabrielForchesatto/ams2-overlay)
 
-Lê a memória compartilhada do jogo e mostra os dados na tela, em gráficos de transmissão e numa página de análise de voltas.
+Lê a memória compartilhada do jogo e mostra os dados na tela e numa página de análise de voltas.
 
 ### Durante a corrida
 
@@ -44,14 +44,6 @@ Compara duas voltas. No topo fica a maior perda de tempo; abaixo, a pista com os
 A tabela mostra, para cada curva, o tempo perdido, a velocidade mínima, o ponto de freada de cada volta e a variação entre as freadas.
 
 ![Tabela de comparação por curva](img/curvas.png)
-
-### Transmissão
-
-Gráficos para quem assiste, na tela ou no OBS: classificação, torre, piloto na câmera com setores ao vivo, batalha por posição, punições e eventos. Na classificação, um aviso indica o piloto que começa o último setor à frente da própria melhor volta.
-
-![Piloto na câmera, aviso de volta melhor, batalha, punições e eventos](img/transmissao.png)
-
-**Sugestão para o jogo base:** gráficos de transmissão no modo espectador.
 
 ## AMS2 Hub
 
